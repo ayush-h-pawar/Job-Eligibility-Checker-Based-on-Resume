@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare a job description with your résumé and see which of your projects to highlight.">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Internship Matcher</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Internship Matcher</span></div>
+      <span class="private-label"><span class="lock" aria-hidden="true"></span>Private workspace</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Find your fit.</h1>
+        <p>Compare your résumé with a role and see which projects to put first.</p>
+      </div>
+      <div class="example-actions">
+        <button class="button button-secondary" id="example" type="button">Load example</button>
+        <button class="button button-quiet" id="clear" type="button">Clear all</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <form id="comparison" autocomplete="off" aria-label="Comparison inputs" novalidate>
+        <div class="input-card">
+          <div class="input-head">
+            <span class="input-icon" aria-hidden="true"><span class="briefcase"></span></span>
+            <div>
+              <label for="job">Job description</label>
+              <p id="job-hint">Include the skills and eligibility sections if available.</p>
+            </div>
+          </div>
+          <div class="editor">
+            <textarea id="job" aria-describedby="job-hint" placeholder="Paste the job or internship description here…" rows="6" maxlength="40000" spellcheck="false" required></textarea>
+            <div class="editor-foot"><span id="job-count"></span></div>
+          </div>
+        </div>
+
+        <div class="input-card">
+          <div class="input-head">
+            <span class="input-icon" aria-hidden="true"><span class="document"></span></span>
+            <div>
+              <label for="resume">Résumé text</label>
+              <p id="resume-hint">Include a Projects section with each title on its own line.</p>
+            </div>
+          </div>
+          <div class="editor">
+            <textarea id="resume" aria-describedby="resume-hint" placeholder="Paste your résumé text here…" rows="6" maxlength="40000" spellcheck="false" required></textarea>
+            <div class="editor-foot"><span id="resume-count"></span></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit"><span class="scan" aria-hidden="true"></span>Compare texts</button>
+          <span class="privacy-note"><span class="lock" aria-hidden="true"></span>Text stays in this browser</span>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <section class="results" aria-label="Comparison results">
+        <div class="score-card">
+          <div class="score-copy">
+            <p class="score-label">SKILL MATCH</p>
+            <h2 id="score-heading">Ready to compare</h2>
+            <p id="score-detail">Add both texts to see your skill match.</p>
+            <details class="score-method">
+              <summary>How the score works</summary>
+              <p>Required and core skills count twice. Preferred skills count once. The score uses skill mentions in your text. It can miss implied experience.</p>
+            </details>
+          </div>
+          <div id="score-ring" class="score-ring" aria-hidden="true">
+            <span id="score-value">—</span>
+          </div>
+        </div>
+
+        <div class="results-card">
+          <div class="tabs" role="tablist" aria-label="Result categories">
+            <button id="skills-tab" type="button" role="tab" aria-selected="true" aria-controls="result-panel">Skills<span class="tab-count" id="skills-count" hidden></span></button>
+            <button id="eligibility-tab" type="button" role="tab" aria-selected="false" aria-controls="result-panel" tabindex="-1">Eligibility<span class="tab-count" id="eligibility-count" hidden></span></button>
+            <button id="projects-tab" type="button" role="tab" aria-selected="false" aria-controls="result-panel" tabindex="-1">Projects<span class="tab-count" id="projects-count" hidden></span></button>
+          </div>
+          <div id="result-panel" class="result-panel" role="tabpanel" aria-labelledby="skills-tab" tabindex="0"></div>
+        </div>
+      </section>
+    </div>
+    <p id="announcement" class="visually-hidden" aria-live="polite"></p>
+  </main>
+  <template id="empty-state">
+    <div class="empty-state"><span class="empty-icon" aria-hidden="true"><span class="scan"></span></span><p class="empty-title"></p><p class="empty-detail"></p></div>
+  </template>
+</body>
+</html>
